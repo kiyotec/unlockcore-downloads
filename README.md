@@ -16,7 +16,7 @@ Thư viện lưu tại `%LOCALAPPDATA%\UnlockCore\local-library.json`, vẫn cò
 - Bổ sung kiểm tra dữ liệu game và tab OnlineFix theo khả năng tương thích. Tự áp dụng dữ liệu game là thử nghiệm, mặc định tắt.
 - Cập nhật từ v0.6.1 tại **Cài đặt → Kiểm tra cập nhật → Cập nhật và mở lại**, hoặc tải ZIP mới phía trên.
 
-ATOMEGA bản mới nhất còn lỗi tải 0 B chưa xử lý xong. PEAK OnlineFix hiện là nguồn GDK thủ công. Thông báo Telegram riêng cho game cần cập nhật đang chờ bật endpoint server mới.
+
 
 
 
