@@ -1,4 +1,4 @@
-# UnlockCore — tải ứng dụng Windows
+# UnlockCore 
 
 **[Tải UnlockCore cho Windows x64](https://github.com/kiyotec/unlockcore-downloads/releases/latest/download/UnlockCore-Windows-x64.zip)**
 
