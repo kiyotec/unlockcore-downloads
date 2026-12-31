@@ -1,5 +1,7 @@
 <div align="center">
 
+  <img src="assets/logo.jpg" alt="UnlockCore Logo" width="128" />
+
   # UnlockCore
 
   **Trình quản lý thư viện & chuẩn bị dữ liệu Steam gọn nhẹ, an toàn cho Windows x64**
