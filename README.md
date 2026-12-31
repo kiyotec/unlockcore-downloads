@@ -1,8 +1,8 @@
 <div align="center">
 
-  <img src="assets/logo.jpg" alt="UnlockCore Logo" width="128" />
+  <img src="assets/logo.jpg" alt="AVerse Logo" width="128" />
 
-  # UnlockCore
+  # AVerse
 
   **Trình quản lý thư viện & chuẩn bị dữ liệu Steam gọn nhẹ, an toàn cho Windows x64**
 
@@ -24,7 +24,7 @@
 
 ## Giới thiệu
 
-**UnlockCore** là ứng dụng desktop Windows x64 giúp tìm kiếm, quản lý thư viện và chuẩn bị dữ liệu Steam an toàn ngay trên máy:
+**AVerse** là ứng dụng desktop Windows x64 giúp tìm kiếm, quản lý thư viện và chuẩn bị dữ liệu Steam an toàn ngay trên máy:
 
 - **Không cần đăng nhập, không backend, không giới hạn lượt:** Toàn bộ thư viện cá nhân được lưu cục bộ tại `%LOCALAPPDATA%\UnlockCore\local-library.json`.
 - **Danh mục tích hợp sẵn:** Hỗ trợ 62.561 AppID / 58.072 tên game, tìm kiếm nhanh theo tên, AppID hoặc link Steam.
