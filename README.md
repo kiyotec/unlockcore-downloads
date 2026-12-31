@@ -1,37 +1,78 @@
-# UnlockCore
+<div align="center">
 
-**Bản hiện tại: v0.6.4 — khôi phục toàn bộ logic và giao diện v0.6.2.**
+  # UnlockCore
 
-**[Tải UnlockCore v0.6.4 cho Windows x64](https://github.com/kiyotec/unlockcore-downloads/releases/download/v0.6.4/UnlockCore-Windows-x64.zip)**
+  **Trình quản lý thư viện & chuẩn bị dữ liệu Steam gọn nhẹ, an toàn cho Windows x64**
 
-## Đang dùng v0.6.3
+  <p>
+    <a href="https://github.com/kiyotec/unlockcore-downloads/releases/latest"><img src="https://img.shields.io/github/v/release/kiyotec/unlockcore-downloads?style=for-the-badge&color=007acc" alt="Release" /></a>
+    <a href="https://github.com/kiyotec/unlockcore-downloads/releases/latest"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20x64-blue?style=for-the-badge&logo=windows" alt="Platform" /></a>
+    <a href="https://github.com/kiyotec/unlockcore-downloads/releases/tag/v0.6.5"><img src="https://img.shields.io/badge/Version-v0.6.5-10b981?style=for-the-badge" alt="Version" /></a>
+  </p>
 
+  <p>
+    <a href="https://github.com/kiyotec/unlockcore-downloads/releases/latest/download/UnlockCore-Windows-x64.zip"><b>Tải bản mới nhất (ZIP)</b></a> •
+    <a href="https://github.com/kiyotec/unlockcore-downloads/releases/latest"><b>Trang phát hành (Latest)</b></a> •
+    <a href="https://github.com/kiyotec/unlockcore-downloads/releases"><b>Tất cả phiên bản</b></a>
+  </p>
+
+</div>
+
+---
+
+## Giới thiệu
+
+**UnlockCore** là ứng dụng desktop Windows x64 giúp tìm kiếm, quản lý thư viện và chuẩn bị dữ liệu Steam an toàn ngay trên máy:
+
+- **Không cần đăng nhập, không backend, không giới hạn lượt:** Toàn bộ thư viện cá nhân được lưu cục bộ tại `%LOCALAPPDATA%\UnlockCore\local-library.json`.
+- **Danh mục tích hợp sẵn:** Hỗ trợ 62.561 AppID / 58.072 tên game, tìm kiếm nhanh theo tên, AppID hoặc link Steam.
+- **Triển khai có journal & hoàn tác an toàn:** Backup loader cũ trước khi thay thế, kiểm tra SHA-256 từng tệp, không ghi đè tệp khác của công cụ khác và hỗ trợ khôi phục lại trạng thái Steam ban đầu.
+
+---
+
+## Tính năng chính
+
+### 1. Thêm game & Kiểm tra tương thích
+- Kiểm tra kiến trúc PE x64 (`steamui.dll`, `steamclient64.dll`) trước khi triển khai, tránh lỗi không tương thích bản Steam 32-bit.
+- Parse dữ liệu Lua theo grammar an toàn, kiểm tra cấu trúc manifest và chữ ký metadata `steam-monitor` trước khi áp dụng.
+- Tự động đóng gói lại nhật ký thao tác trong `.slk-rebuild` để khôi phục bất kỳ lúc nào.
+
+### 2. Cập nhật dữ liệu game & OnlineFix
+- Theo dõi phiên bản BuildID / depot của game và hỗ trợ cập nhật dữ liệu mới có kiểm tra đối chiếu tệp thực thi.
+- Tab **OnlineFix** chỉ đề xuất cài đặt khi gói đã được kiểm tra tương thích nền tảng, kèm cơ chế backup và hoàn tác.
+
+### 3. Tự động kiểm tra cập nhật
+- Từ bản `0.6.1` trở lên, ứng dụng tự kiểm tra bản phát hành mới tối đa 1 lần/ngày.
+- Cập nhật ngay trong ứng dụng qua **Cài đặt → Kiểm tra cập nhật → Cập nhật và mở lại** (kiểm tra SHA-256 gói ZIP và giữ nguyên thư viện local).
+
+---
+
+## Tải về & Hướng dẫn sử dụng
+
+### Đang dùng bản `0.6.1` – `0.6.4`
 1. Mở **Cài đặt → Kiểm tra cập nhật**.
 2. Chọn **Cập nhật và mở lại**.
-3. App mở lại sẽ hiển thị **v0.6.4**, với logic và giao diện như v0.6.2.
+3. Ứng dụng sẽ tự tải bản mới nhất, xác minh SHA-256 và khởi động lại với toàn bộ thư viện được giữ nguyên.
 
-Số phiên bản 0.6.4 giúp updater của v0.6.3 chấp nhận bản khôi phục. Không cần hạ phiên bản thủ công. Thư viện và cài đặt được giữ lại; giữ nguyên thư mục `%LOCALAPPDATA%\UnlockCore`.
+### Tải mới hoặc cài thủ công
+1. Tải gói mới nhất: [UnlockCore-Windows-x64.zip](https://github.com/kiyotec/unlockcore-downloads/releases/latest/download/UnlockCore-Windows-x64.zip) (hoặc xem tại [trang phát hành mới nhất](https://github.com/kiyotec/unlockcore-downloads/releases/latest)).
+2. Giải nén toàn bộ file vào một thư mục mới rồi mở **UnlockCore.exe** (đã kèm sẵn .NET Runtime).
+3. Nếu máy báo thiếu WebView2, chạy **MicrosoftEdgeWebview2Setup.exe** đi kèm trong gói rồi mở lại app.
+4. Đóng Steam hoàn toàn trước khi bấm **Thêm game / Chuẩn bị và kiểm tra**.
 
-Ứng dụng tự kiểm tra bản mới tối đa một lần/ngày. Nếu chưa thấy thông báo, hãy bấm **Kiểm tra cập nhật** thủ công. Người dùng v0.6.1 và v0.6.2 cũng có thể nhận v0.6.4 trên cùng kênh cập nhật.
+---
 
-## Tải mới hoặc cài thủ công
+## Thay đổi mới — v0.6.5
 
-1. Tải ZIP và giải nén toàn bộ vào một thư mục mới.
-2. Mở **UnlockCore.exe**.
-3. Nếu máy báo thiếu WebView2, chạy **MicrosoftEdgeWebview2Setup.exe** trong gói rồi mở lại app. Bộ cài này do Microsoft ký và cần kết nối mạng.
-4. Nếu chuyển từ một thư mục app cũ, đổi shortcut để lần sau mở đúng EXE mới.
+- Cập nhật engine (sửa lỗi `steamui.dll` unload / `Failed to load steamui.dll`).
+- Ưu tiên mirror `cdn.jsdelivr.net` khi tải metadata tương thích để giảm thời gian chờ.
+- Bổ sung kiểm tra PE x64 đối với `steamui.dll` và `steamclient64.dll` trước khi triển khai.
 
-Thư viện lưu tại `%LOCALAPPDATA%\UnlockCore\local-library.json`. Không xóa AppData khi cập nhật. Để dự phòng, có thể sao lưu thư mục dữ liệu này trước khi cài thủ công.
+[Chi tiết phát hành v0.6.5 và SHA-256](https://github.com/kiyotec/unlockcore-downloads/releases/latest)
 
-## v0.6.4 — 19/12/2026
+---
 
-- Dùng nguyên mã xử lý và giao diện v0.6.2, tăng số phiên bản để đưa bản khôi phục tới người đang ở v0.6.3.
-- Đã đối chiếu 65 file nguồn chạy app và 10 file giao diện production với v0.6.2.
-- 326 kiểm tra qua; có thử updater v0.6.3 thay EXE, mở lại v0.6.4 và giữ thư viện trong fixture cô lập.
-- Giữ nguyên các giới hạn của v0.6.2; không công bố bản này sửa lỗi tải game 0 B hoặc bổ sung tính năng game mới.
+## Yêu cầu hệ thống
 
-**[Chi tiết phát hành và SHA-256](https://github.com/kiyotec/unlockcore-downloads/releases/tag/v0.6.4)**
-
-## Bản gốc v0.6.2
-
-[Gói v0.6.2 nguyên bản](https://github.com/kiyotec/unlockcore-downloads/releases/download/v0.6.2/UnlockCore-Windows-x64.zip) và [ghi chú v0.6.2](https://github.com/kiyotec/unlockcore-downloads/releases/tag/v0.6.2) vẫn được giữ để đối chiếu hoặc tải thủ công.
+- **Hệ điều hành:** Windows 10 / Windows 11 (64-bit)
+- **Steam Client:** Bản 64-bit (cài đặt riêng)
